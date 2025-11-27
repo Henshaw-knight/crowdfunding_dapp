@@ -5,6 +5,10 @@
   --foreground: #fff;
   --primary: #3b82f6;
   --border: #424258;
+  --gray: #C0C0C0;
+  --green: #21BD5A;
+  --red: #E94560;
+  --yellow: #F59E08;
 }
 
 @theme inline {
@@ -12,6 +16,10 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-border: var(--border);
+  --color-gray: var(--gray);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-yellow: var(--yellow);
 }
 
 @utility bg-radial {

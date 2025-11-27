@@ -31,7 +31,7 @@ export default function RootLayout({
       >
         <div className="flex">
           <Sidebar />
-          <section className="flex-1">
+          <section className="flex-1 ml-[250px]">
             <Header />
             <div className="p-4">
               {children}
