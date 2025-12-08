@@ -1,13 +1,44 @@
 'use client';
-import React, { useContext, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Button from './Button';
-import Logo from './Logo';
 import ConnectionStatus from './ConnectionStatus';
 import { useWalletContext } from '@/context/WalletProvider'
 import { getWalletClient } from '@/lib/viem';
+import { getETHPrice, getNumberOfFunders } from '@/lib/contract';
 
 const Header = () => {
     const { walletAddress, isConnected, setWalletAddress, setIsConnected } = useWalletContext();
+    const [ethPrice, setEthPrice] = useState<number | null>(null);
+    const [noOfFunders, setNoOfFunders] = useState<number | null>(null);
+
+    useEffect(() => {
+        const loadETHPrice = async() => {
+          try {
+            const price = await getETHPrice();
+            setEthPrice(Number(price));
+        } catch (error) {
+            console.error("Error fetching ETH price: ", error);
+        }
+    }
+    loadETHPrice();
+  }, [])
+
+  useEffect(() => {
+    const loadNumberOfFunders = async () => {
+        try {
+            const numFunders = await getNumberOfFunders();
+            setNoOfFunders(numFunders);
+
+        } catch (error) {
+            console.error("Error fetching number of funders: ", error);
+        }
+    }
+    loadNumberOfFunders();
+  }, [])
+
+  useEffect(() => {
+    console.log({ethPrice});
+  }, [ethPrice, noOfFunders]);
 
     const handleClick = async () => {
         const walletClient = getWalletClient();
@@ -17,8 +48,8 @@ const Header = () => {
     }
 
     useEffect(() => {
-        console.log({walletAddress, isConnected});
-    }, [walletAddress, isConnected]);
+        console.log(ethPrice);
+    }, [ethPrice]);
 
     console.log({ walletAddress, isConnected });
     return (

@@ -1,5 +1,6 @@
 'use client';
-import React, { createContext, useContext, useState } from 'react';
+import { checkWalletConnectionStatus } from '@/lib/checkWalletConnectionStatus';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Address } from 'viem';
 
 interface WalletState {
@@ -29,7 +30,18 @@ const WalletProvider = ({children}: {children: React.ReactNode}) => {
     setWalletAddress,
     isConnected,
     setIsConnected
-  }
+  };
+
+  useEffect(() => {
+    async function CheckWalletConnection(){
+      const connectedWallet = await checkWalletConnectionStatus();
+      if (connectedWallet) {
+        setWalletAddress(connectedWallet);
+        setIsConnected(true);
+      }
+    }
+    CheckWalletConnection();
+  }, [])
   
   return (
     <WalletContext.Provider value={initialState}>
